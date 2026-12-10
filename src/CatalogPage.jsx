@@ -1,4 +1,4 @@
-import { getBook } from "./api";
+import { getBooks } from "./api";
 import { useLoad } from "./useLoad";
 import { useFavorites } from "./useFavorites";
 import BookCard from "./BookCard";
@@ -6,7 +6,7 @@ import RequestError from "./RequestError";
 
 export default function CatalogPage() {
     const {favoriteIds, addFavorite} = useFavorites();
-    const {data: books, loading, error, retry} = useLoad(getBook, 1);
+    const {data: books, loading, error, retry} = useLoad(getBooks, 1);
     if (loading) return <p>Загрузка...</p>;
     if (error) return (
         <RequestError error={error} onRetry={retry} />

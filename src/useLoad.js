@@ -17,7 +17,7 @@ export function useLoad(load, key) {
     async function start() {
       try {
         const data = await load(key, controller.signal);
-        setState({ data, error: null, loading: false });
+        // setState({ data, error: null, loading: false });
         if (!controller.signal.aborted)
           setState({ data, error: null, loading: false });
       } catch (error) {
@@ -26,6 +26,7 @@ export function useLoad(load, key) {
       }
     }
     start();
+    return () => controller.abort;
   }, [load, key, attempt]);
   const retry = () => setAttempt((n) => n + 1);
   return { ...state, retry };
